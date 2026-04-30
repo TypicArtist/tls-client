@@ -6,6 +6,10 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 
+/**
+ * Detects the current OS/architecture and extracts the appropriate
+ * native library from the JAR to a temporary file.
+ */
 public final class NativeLoader {
     private static final String RESOURCE_PREFIX = "/native/";
     private static String libraryName;

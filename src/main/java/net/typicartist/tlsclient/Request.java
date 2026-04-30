@@ -80,24 +80,24 @@ public final class Request {
             this.tag = request.tag;
         }
 
-        public Builder setUrl(String url) {
+        public Builder url(String url) {
             if (url == null || url.isEmpty())
                 throw new IllegalArgumentException("url is empty");
             this.url = url;
             return this;
         }
 
-        public Builder setHeader(String name, String value) {
+        public Builder header(String name, String value) {
             headers.set(name, value);
             return this;
         }
 
-        public Builder addHeaders(String name, String value) {
+        public Builder addHeader(String name, String value) {
             headers.add(name, value);
             return this;
         }
 
-        public Builder removeHeaders(String name) {
+        public Builder removeHeader(String name) {
             headers.remove(name);
             return this;
         }
@@ -106,7 +106,7 @@ public final class Request {
          * Sets the header order for this request.
          * Useful for mimicking browser header order.
          */
-        public Builder setHeaderOrder(List<String> order) {
+        public Builder headerOrder(List<String> order) {
             this.headerOrder = new ArrayList<>(order);
             return this;
         }
@@ -118,14 +118,14 @@ public final class Request {
             return this;
         }
 
-        public Builder setCookies(List<Cookie> cookies) {
+        public Builder cookies(List<Cookie> cookies) {
             if (cookies == null)
                 throw new IllegalArgumentException("cookies == null");
             this.cookies = new ArrayList<>(cookies);
             return this;
         }
 
-        public Builder setTag(Object tag) {
+        public Builder tag(Object tag) {
             this.tag = tag;
             return this;
         }

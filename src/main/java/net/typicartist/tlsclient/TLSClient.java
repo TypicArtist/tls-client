@@ -41,10 +41,10 @@ public final class TLSClient {
     private final boolean withDebug;
     private final boolean catchPanics;
     private final String proxyUrl;
-    private final boolean isRotationProxy;
+    private final boolean isRotatingProxy;
     private final Map<String, String> certificatePinningHosts;
     private final List<Interceptor> interceptors;
-    private final ExecutorService disptcher;
+    private final ExecutorService dispatcher;
 
     static {
         NativeLoader.getLibraryName();
@@ -63,12 +63,12 @@ public final class TLSClient {
         this.withDebug = builder.withDebug;
         this.catchPanics = builder.catchPanics;
         this.proxyUrl = builder.proxyUrl;
-        this.isRotationProxy = builder.isRotationProxy;
+        this.isRotatingProxy = builder.isRotatingProxy;
         this.certificatePinningHosts = builder.certificatePinningHosts != null
             ? Collections.unmodifiableMap(new LinkedHashMap<>(builder.certificatePinningHosts))
             : Collections.emptyMap();
         this.interceptors = Collections.unmodifiableList(new ArrayList<>(builder.interceptors));
-        this.disptcher = builder.dispatcher != null
+        this.dispatcher = builder.dispatcher != null
             ? builder.dispatcher
             : Executors.newCachedThreadPool();
     }
@@ -89,6 +89,77 @@ public final class TLSClient {
         return new RealCall(this, request, sessionId);
     }
 
+    // -- Getters ----------------------------------------------------
+    public TLSIdentifier tlsIdentifier() {
+        return tlsIdentifier;
+    }
+
+    public CustomTLSClient customTLSClient() {
+        return customTlsClient;
+    }
+
+    public int timeoutSeconds() {
+        return timeoutSeconds;
+    }
+
+    public int timeoutMilliseconds() {
+        return timeoutMilliseconds;
+    }
+
+    public boolean followRedirects() {
+        return followRedirects;
+    }
+
+    public boolean insecureSkipVerify() {
+        return insecureSkipVerify;
+    }
+
+    public boolean withRandomTlsExtensionOrder() {
+        return withRandomTlsExtensionOrder;
+    }
+
+    public boolean forceHttp1() {
+        return forceHttp1;
+    }
+
+    public boolean withoutCookieJar() {
+        return withoutCookieJar;
+    }
+
+    public boolean withDebug() {
+        return withDebug;
+    }
+
+    public boolean catchPanics() {
+        return catchPanics;
+    }
+
+    public String proxyUrl() {
+        return proxyUrl;
+    }
+
+    public boolean isRotatingProxy() {
+        return isRotatingProxy;
+    }
+
+    public Map<String, String> certificatePinningHosts() {
+        return certificatePinningHosts;
+    }
+
+    public List<Interceptor> interceptors() {
+        return interceptors;
+    }
+
+    public ExecutorService dispatcher() {
+        return dispatcher;
+    }
+
+    public static Builder newBuilder() {
+        return new Builder();
+    }
+
+    // -- Builder ----------------------------------------------------
+
     public static final class Builder {
         TLSIdentifier tlsIdentifier = TLSIdentifier.CHROME_103;
         CustomTLSClient customTLSClient = null;
@@ -102,7 +173,7 @@ public final class TLSClient {
         boolean withDebug = false;
         boolean catchPanics = false;
         String proxyUrl = null;
-        boolean isRotationProxy = false;
+        boolean isRotatingProxy = false;
         Map<String, String> certificatePinningHosts = null;
         List<Interceptor> interceptors = new ArrayList<>();
         ExecutorService dispatcher = null;
@@ -116,6 +187,76 @@ public final class TLSClient {
         public Builder customTLSClient(CustomTLSClient custom) {
             this.customTLSClient = custom;
             this.tlsIdentifier = null;
+            return this;
+        }
+
+        public Builder timeoutSeconds(int v) {
+            this.timeoutSeconds = v;
+            return this;
+        }
+
+        public Builder timeoutMilliseconds() {
+            this.timeoutMilliseconds;
+            return this;
+        }
+
+        public Builder followRedirects() {
+            this.followRedirects;
+            return this;
+        }
+
+        public Builder insecureSkipVerify() {
+            this.insecureSkipVerify;
+            return this;
+        }
+
+        public Builder withRandomTlsExtensionOrder() {
+            this.withRandomTlsExtensionOrder;
+            return this;
+        }
+
+        public Builder forceHttp1() {
+            this.forceHttp1;
+            return this;
+        }
+
+        public Builder withoutCookieJar() {
+            this.withoutCookieJar;
+            return this;
+        }
+
+        public Builder withDebug() {
+            this.withDebug;
+            return this;
+        }
+
+        public Builder catchPanics() {
+            this.catchPanics;
+            return this;
+        }
+
+        public Builder proxyUrl() {
+            this.proxyUrl;
+            return this;
+        }
+
+        public Builder isRotationProxy() {
+            this.isRotationProxy;
+            return this;
+        }
+
+        public Builder certificatePinningHosts() {
+            this.certificatePinningHosts;
+            return this;
+        }
+
+        public Builder interceptors() {
+            this.nterceptors;
+            return this;
+        }
+
+        public Builder dispatcher() {
+            this.dispatcher;
             return this;
         }
     }

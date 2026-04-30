@@ -47,7 +47,7 @@ public final class RequestBody {
     /**
      * Returns the Content-Type of this body, or null if none.
      */
-    public MediaType getContentType() {
+    public MediaType contentType() {
         return contentType;
     }
 
@@ -63,12 +63,12 @@ public final class RequestBody {
      * If the body is binary, converts using the charset in contentType,
      * falling back to UTF-8.
      */
-    public String toString() {
+    public String string() {
         if (!isByte) return stringContent;
 
         Charset charset = StandardCharsets.UTF_8;
-        if (contentType != null && contentType.getCharset() != null) {
-            charset = contentType.getCharset();
+        if (contentType != null && contentType.charset() != null) {
+            charset = contentType.charset();
         }
         return new String(byteContent, charset);
     }
@@ -78,12 +78,12 @@ public final class RequestBody {
      * If the body is a String, encodes using the charset in contentType,
      * falling back to UTF-8.
      */
-    public byte[] toBytes() {
+    public byte[] bytes() {
         if (isByte) return byteContent;
 
         Charset charset = StandardCharsets.UTF_8;
-        if (contentType != null && contentType.getCharset() != null) {
-            charset = contentType.getCharset();
+        if (contentType != null && contentType.charset() != null) {
+            charset = contentType.charset();
         }
         return stringContent.getBytes(charset);
     }
@@ -93,6 +93,6 @@ public final class RequestBody {
      */
     public long contentLength() {
         if (isByte) return byteContent.length;
-        return toBytes().length;
+        return bytes().length;
     }
 }

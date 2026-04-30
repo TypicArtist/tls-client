@@ -26,35 +26,35 @@ public class Response {
         this.cookies = builder.cookies;
     }
 
-    public Request getRequest() {
+    public Request request() {
         return request;
     }
 
-    public int getCode() {
+    public int code() {
         return code;
     }
 
-    public Headers getHeaders() {
+    public Headers headers() {
         return headers;
     }
 
-    public ResponseBody getBody() {
+    public ResponseBody body() {
         return body;
     }
 
-    public String getSessionId() {
+    public String sessionId() {
         return sessionId;
     }
 
-    public String getTarget() {
+    public String target() {
         return target;
     }
 
-    public String getUsedProtocol() {
+    public String usedProtocol() {
         return usedProtocol;
     }
 
-    public Map<String, String> getCookies() {
+    public Map<String, String> cookies() {
         return cookies;
     }
 
@@ -91,32 +91,32 @@ public class Response {
             return this;
         }
 
-        public Builder setHeaders(Headers headers) {
+        public Builder headers(Headers headers) {
             this.headers = headers;
             return this;
         }
 
-        public Builder setBody(ResponseBody body) {
+        public Builder body(ResponseBody body) {
             this.body = body;
             return this;
         }
 
-        public Builder setSessionId(String sessionId) {
+        public Builder sessionId(String sessionId) {
             this.sessionId = sessionId;
             return this;
         }
 
-        public Builder setTarget(String target) {
+        public Builder target(String target) {
             this.target = target;
             return this;
         }
 
-        public Builder setUsedProtocol(String usedProtocol) {
+        public Builder usedProtocol(String usedProtocol) {
             this.usedProtocol = usedProtocol;
             return this;
         }
 
-        public Builder setCookies(Map<String, String> cookies) {
+        public Builder cookies(Map<String, String> cookies) {
             this.cookies = cookies;
             return this;
         }

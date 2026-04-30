@@ -32,51 +32,51 @@ public final class Cookie {
         this.unparsed = builder.unparsed;
     }
 
-    public String getName() {
+    public String name() {
         return name;
     }
 
-    public String getValue() {
+    public String value() {
         return value;
     }
 
-    public String getPath() {
+    public String path() {
         return path;
     }
 
-    public String getDomain() {
+    public String domain() {
         return domain;
     }
 
-    public String getExpires() {
+    public String expires() {
         return expires;
     }
 
-    public String getRawExpires() {
+    public String rawExpires() {
         return rawExpires;
     }
 
-    public int getMaxAge() {
+    public int maxAge() {
         return maxAge;
     }
 
-    public boolean isSecure() {
+    public boolean secure() {
         return secure;
     }
 
-    public boolean isHttpOnly() {
+    public boolean httpOnly() {
         return httpOnly;
     }
 
-    public int getSameSite() {
+    public int sameSite() {
         return sameSite;
     }
 
-    public String getRaw() {
+    public String raw() {
         return raw;
     }
 
-    public String getUnparsed() {
+    public String unparsed() {
         return unparsed;
     }
 
@@ -133,47 +133,47 @@ public final class Cookie {
             return this;
         }
 
-        public Builder setPath(String path) {
+        public Builder path(String path) {
             this.path = path;
             return this;
         }
 
-        public Builder setDomain(String domain) {
+        public Builder domain(String domain) {
             this.domain = domain;
             return this;
         }
 
-        public Builder setExpires(String expires) {
+        public Builder expires(String expires) {
             this.expires = expires;
             return this;
         }
 
-        public Builder setRawExpires(String raw) {
+        public Builder rawExpires(String raw) {
             this.rawExpires = raw;
             return this;
         }
 
-        public Builder setMaxAge(int maxAge) {
+        public Builder maxAge(int maxAge) {
             this.maxAge = maxAge;
             return this;
         }
 
-        public Builder setSecure(boolean secure) {
+        public Builder secure(boolean secure) {
             this.secure = secure;
             return this;
         }
 
-        public Builder setHttpOnly(boolean httpOnly) {
+        public Builder httpOnly(boolean httpOnly) {
             this.httpOnly = httpOnly;
             return this;
         }
 
-        public Builder setRaw(String raw) {
+        public Builder raw(String raw) {
             this.raw = raw;
             return this;
         }
 
-        public Builder setUnparsed(String unparsed) {
+        public Builder unparsed(String unparsed) {
             this.unparsed = unparsed;
             return this;
         }

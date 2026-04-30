@@ -31,43 +31,43 @@ public final class CustomTLSClient {
         this.priorityFrames = builder.priorityFrames;
     }
 
-    public String getJa3String() {
+    public String ja3String() {
         return ja3String;
     }
 
-    public H2Settings getH2Settings() {
+    public H2Settings h2Settings() {
         return h2Settings;
     }
 
-    public List<String> getH2SettingsOrder() {
+    public List<String> h2SettingsOrder() {
         return h2SettingsOrder;
     }
 
-    public List<String> getSupportedSignatureAlgorithms() {
+    public List<String> supportedSignatureAlgorithms() {
         return supportedSignatureAlgorithms;
     }
 
-    public List<String> getSupportedVersions() {
+    public List<String> supportedVersions() {
         return supportedVersions;
     }
 
-    public List<String> getKeyShareCurves() {
+    public List<String> keyShareCurves() {
         return keyShareCurves;
     }
 
-    public List<String> getCertCompressinAlgos() {
+    public List<String> certCompressinAlgos() {
         return certCompressinAlgos;
     }
 
-    public List<String> getPseudoHeaderOrder() {
+    public List<String> pseudoHeaderOrder() {
         return pseudoHeaderOrder;
     }
 
-    public int getConnectionFlow() {
+    public int connectionFlow() {
         return connectionFlow;
     }
 
-    public List<String> getPriorityFrames() {
+    public List<String> priorityFrames() {
         return priorityFrames;
     }
 
@@ -87,19 +87,19 @@ public final class CustomTLSClient {
             this.maxHeaderListSize = maxHeaderListSize;
         }
 
-        public int getHeaderTableSize() {
+        public int headerTableSize() {
             return headerTableSize;
         }
 
-        public int getMaxConcurrentStreams() {
+        public int maxConcurrentStreams() {
             return maxConcurrentStreams;
         }
 
-        public int getInitialWindowSize() {
+        public int initialWindowSize() {
             return initialWindowSize;
         }
 
-        public int getMaxHeaderListSize() {
+        public int maxHeaderListSize() {
             return maxHeaderListSize;
         }
     }
@@ -116,52 +116,52 @@ public final class CustomTLSClient {
         int connectionFlow;
         List<String> priorityFrames;
 
-        public Builder setJa3String(String ja3String) {
+        public Builder ja3String(String ja3String) {
             this.ja3String = ja3String;
             return this;
         }
 
-        public Builder setH2Settings(H2Settings h2Settings) {
+        public Builder h2Settings(H2Settings h2Settings) {
             this.h2Settings = h2Settings;
             return this;
         }
 
-        public Builder setH2SettingsOrder(List<String> order) {
+        public Builder h2SettingsOrder(List<String> order) {
             this.h2SettingsOrder = order;
             return this;
         }
 
-        public Builder setSupportedSignatureAlgorithms(List<String> algorithms) {
+        public Builder supportedSignatureAlgorithms(List<String> algorithms) {
             this.supportedSignatureAlgorithms = algorithms;
             return this;
         }
 
-        public Builder setSupportedVersions(List<String> versions) {
+        public Builder supportedVersions(List<String> versions) {
             this.supportedVersions = versions;
             return this;
         }
 
-        public Builder setKeyShareCurves(List<String> curves) {
+        public Builder keyShareCurves(List<String> curves) {
             this.keyShareCurves = curves;
             return this;
         }
 
-        public Builder setCertCompressinAlgos(List<String> algos) {
+        public Builder certCompressinAlgos(List<String> algos) {
             this.certCompressinAlgos = algos;
             return this;
         }
 
-        public Builder setPseudoHeaderOrder(List<String> order) {
+        public Builder pseudoHeaderOrder(List<String> order) {
             this.pseudoHeaderOrder = order;
             return this;
         }
 
-        public Builder setConnectionFlow(int connectionFlow) {
+        public Builder connectionFlow(int connectionFlow) {
             this.connectionFlow = connectionFlow;
             return this;
         }
 
-        public Builder setPriorityFrames(List<String> frames) {
+        public Builder priorityFrames(List<String> frames) {
             this.priorityFrames = frames;
             return this;
         }

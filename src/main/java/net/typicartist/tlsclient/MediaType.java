@@ -58,28 +58,28 @@ public final class MediaType {
     /**
      * Returns the high-level media type, such as "application", "image", or "text".
      */
-    public String getType() {
+    public String type() {
         return type;
     }
 
     /**
      * Returns the specific media subtype, such as "json", "plain", or "html".
      */
-    public String getSubtype() {
+    public String subtype() {
         return subtype;
     }
 
     /**
      * Returns the charset specified in this media type, or null if none.
      */
-    public Charset getCharset() {
-        return getCharset(null);
+    public Charset charset() {
+        return charset(null);
     }
 
     /**
      * Returns the charset specified in this media type, or {@code defaultValue} if none.
      */
-    public Charset getCharset(Charset defaultValue) {
+    public Charset charset(Charset defaultValue) {
         if (charset == null) return defaultValue;
         try {
             return Charset.forName(charset);
@@ -91,7 +91,7 @@ public final class MediaType {
     /**
      * Returns the charset name as a string, or null if none.
      */
-    public String getCharsetName() {
+    public String charsetName() {
         return charset;
     }
 

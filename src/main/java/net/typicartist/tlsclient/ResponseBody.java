@@ -53,8 +53,8 @@ public final class ResponseBody {
         if (!isByte) return stringContent;
 
         Charset charset = StandardCharsets.UTF_8;
-        if (contentType != null && contentType.getCharset() != null) {
-            charset = contentType.getCharset();
+        if (contentType != null && contentType.charset() != null) {
+            charset = contentType.charset();
         }
         return new String(byteContent, charset);
     }
@@ -68,8 +68,8 @@ public final class ResponseBody {
         if (isByte) return byteContent;
 
         Charset charset = StandardCharsets.UTF_8;
-        if (contentType != null && contentType.getCharset() != null) {
-            charset = contentType.getCharset();
+        if (contentType != null && contentType.charset() != null) {
+            charset = contentType.charset();
         }
         return stringContent.getBytes(charset);
     }

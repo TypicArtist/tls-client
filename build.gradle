@@ -12,6 +12,7 @@ repositories {
 
 dependencies {
     implementation 'com.sun.jna:jna:3.0.9'
+    implementation 'org.json:json:20090211'
 }
 
 java {
