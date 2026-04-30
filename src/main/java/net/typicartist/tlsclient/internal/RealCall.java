@@ -23,10 +23,9 @@ public final class RealCall implements Call {
     }
 
     @Override
-    public Request request() {
+    public void request() {
         if (!executed.compareAndSet(false, true))
             throw new IllegalStateException("Already executed");
-        return getResponseWithInterceptors();
     }
 
     @Override

@@ -1,10 +1,16 @@
 package net.typicartist.tlsclient;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import net.typicartist.tlsclient.internal.NativeLoader;
+import net.typicartist.tlsclient.internal.RealCall;
 
 /**
  * The main TLS-aware HTTP client.
@@ -44,5 +50,73 @@ public final class TLSClient {
         NativeLoader.getLibraryName();
     }
 
-    
+    private TLSClient(Builder builder) {
+        this.tlsIdentifier = builder.tlsIdentifier;
+        this.customTlsClient = builder.customTLSClient;
+        this.timeoutSeconds = builder.timeoutSeconds;
+        this.timeoutMilliseconds = builder.timeoutMilliseconds;
+        this.followRedirects = builder.followRedirects;
+        this.insecureSkipVerify = builder.insecureSkipVerify;
+        this.withRandomTlsExtensionOrder = builder.withRandomTlsExtensionOrder;
+        this.forceHttp1 = builder.forceHttp1;
+        this.withoutCookieJar = builder.withoutCookieJar;
+        this.withDebug = builder.withDebug;
+        this.catchPanics = builder.catchPanics;
+        this.proxyUrl = builder.proxyUrl;
+        this.isRotationProxy = builder.isRotationProxy;
+        this.certificatePinningHosts = builder.certificatePinningHosts != null
+            ? Collections.unmodifiableMap(new LinkedHashMap<>(builder.certificatePinningHosts))
+            : Collections.emptyMap();
+        this.interceptors = Collections.unmodifiableList(new ArrayList<>(builder.interceptors));
+        this.disptcher = builder.dispatcher != null
+            ? builder.dispatcher
+            : Executors.newCachedThreadPool();
+    }
+
+    // -- Public API -------------------------------------------------
+
+    public Call newCall(Request request) {
+        return new RealCall(this, request, null);
+    }
+
+    public Session newSession() {
+        return new Session(this, UUID.randomUUID().toString());
+    }
+
+    // -- Internal use (called from RealCall / Session) --------------
+
+    public Call newSessionCall(Request request, String sessionId) {
+        return new RealCall(this, request, sessionId);
+    }
+
+    public static final class Builder {
+        TLSIdentifier tlsIdentifier = TLSIdentifier.CHROME_103;
+        CustomTLSClient customTLSClient = null;
+        int timeoutSeconds = 30;
+        int timeoutMilliseconds = 0;
+        boolean followRedirects = true;
+        boolean insecureSkipVerify = false;
+        boolean withRandomTlsExtensionOrder = true;
+        boolean forceHttp1 = false;
+        boolean withoutCookieJar = false;
+        boolean withDebug = false;
+        boolean catchPanics = false;
+        String proxyUrl = null;
+        boolean isRotationProxy = false;
+        Map<String, String> certificatePinningHosts = null;
+        List<Interceptor> interceptors = new ArrayList<>();
+        ExecutorService dispatcher = null;
+
+        public Builder tlsIdentifier(TLSIdentifier id) {
+            this.tlsIdentifier = id;
+            this.customTLSClient = null;
+            return this;
+        }
+
+        public Builder customTLSClient(CustomTLSClient custom) {
+            this.customTLSClient = custom;
+            this.tlsIdentifier = null;
+            return this;
+        }
+    }
 }
