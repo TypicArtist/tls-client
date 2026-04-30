@@ -1,0 +1,189 @@
+package net.typicartist.tlsclient;
+
+/**
+ * An HTTP cookie.
+ */
+public final class Cookie {
+    private final String name;
+    private final String value;
+    private final String path;
+    private final String domain;
+    private final String expires;
+    private final String rawExpires;
+    private final int maxAge;
+    private final boolean secure;
+    private final boolean httpOnly;
+    private final int sameSite;
+    private final String raw;
+    private final String unparsed;
+
+    private Cookie(Builder builder) {
+        this.name = builder.name;
+        this.value = builder.value;
+        this.path = builder.path;
+        this.domain = builder.domain;
+        this.expires = builder.expires;
+        this.rawExpires = builder.rawExpires;
+        this.maxAge = builder.maxAge;
+        this.secure = builder.secure;
+        this.httpOnly = builder.httpOnly;
+        this.sameSite = builder.sameSite;
+        this.raw = builder.raw;
+        this.unparsed = builder.unparsed;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getValue() {
+        return value;
+    }
+
+    public String getPath() {
+        return path;
+    }
+
+    public String getDomain() {
+        return domain;
+    }
+
+    public String getExpires() {
+        return expires;
+    }
+
+    public String getRawExpires() {
+        return rawExpires;
+    }
+
+    public int getMaxAge() {
+        return maxAge;
+    }
+
+    public boolean isSecure() {
+        return secure;
+    }
+
+    public boolean isHttpOnly() {
+        return httpOnly;
+    }
+
+    public int getSameSite() {
+        return sameSite;
+    }
+
+    public String getRaw() {
+        return raw;
+    }
+
+    public String getUnparsed() {
+        return unparsed;
+    }
+
+    @Override
+    public String toString() {
+        return name + "=" + value;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Cookie)) return false;
+        Cookie other = (Cookie) obj;
+        return value.equals(other.name)
+            && value.equals(other.value)
+            && (domain == null ? other.domain == null : domain.equals(other.domain))
+            && (path == null ? other.path == null : path.equals(other.path));  
+    }
+
+    @Override
+    public int hashCode() {
+        int result = name.hashCode();
+        result = 31 * result + value.hashCode();
+        result = 31 * result + (domain != null ? domain.hashCode() : 0);
+        result = 31 * result + (path != null ? path.hashCode() : 0);
+        return result;
+    }
+
+    public static final class Builder {
+        String name;
+        String value;
+        String path;
+        String domain;
+        String expires;
+        String rawExpires;
+        int maxAge;
+        boolean secure;
+        boolean httpOnly;
+        int sameSite;
+        String raw;
+        String unparsed;
+
+        public Builder name(String name) {
+            if (name == null || name.isEmpty()) 
+                throw new IllegalArgumentException("name is empty");
+            this.name = name;
+            return this;
+        }
+
+        public Builder value(String value) {
+            if (value == null || value.isEmpty()) 
+                throw new IllegalArgumentException("value is null");
+            this.value = value;
+            return this;
+        }
+
+        public Builder setPath(String path) {
+            this.path = path;
+            return this;
+        }
+
+        public Builder setDomain(String domain) {
+            this.domain = domain;
+            return this;
+        }
+
+        public Builder setExpires(String expires) {
+            this.expires = expires;
+            return this;
+        }
+
+        public Builder setRawExpires(String raw) {
+            this.rawExpires = raw;
+            return this;
+        }
+
+        public Builder setMaxAge(int maxAge) {
+            this.maxAge = maxAge;
+            return this;
+        }
+
+        public Builder setSecure(boolean secure) {
+            this.secure = secure;
+            return this;
+        }
+
+        public Builder setHttpOnly(boolean httpOnly) {
+            this.httpOnly = httpOnly;
+            return this;
+        }
+
+        public Builder setRaw(String raw) {
+            this.raw = raw;
+            return this;
+        }
+
+        public Builder setUnparsed(String unparsed) {
+            this.unparsed = unparsed;
+            return this;
+        }
+
+        public Cookie build() {
+            if (name == null || name.isEmpty()) 
+                throw new IllegalArgumentException("name is required");
+            if (value == null || value.isEmpty()) 
+                throw new IllegalArgumentException("value is required");
+            return new Cookie(this);
+        }
+    }
+}
