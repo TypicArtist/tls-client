@@ -2,6 +2,9 @@ package net.typicartist.tlsclient.http;
 
 import java.util.Map;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import net.typicartist.tlsclient.http.body.ResponseBody;
 
 /**
@@ -66,6 +69,24 @@ public class Response {
 
     public String header(String name) {
         return headers.get(name);
+    }
+
+    /**
+     * Parses the response body as a JSONObject.
+     * @throws org.json.JSONException if the body is not a valid JSON object
+     */
+    public JSONObject json() {
+        if (body == null) throw new IllegalStateException("body is null");
+        return new JSONObject(body.string());
+    }
+
+    /**
+     * Parses the response body as a JSONArray.
+     * @throws org.json.JSONException if the body is not a valid JSON array
+     */
+    public JSONArray jsonArray() {
+        if (body == null) throw new IllegalStateException("body is null");
+        return new JSONArray(body.string());
     }
 
     @Override

@@ -190,7 +190,7 @@ public final class TLSClient {
 
     public static final class Builder {
         NativeLoader.BuildType buildType = NativeLoader.BuildType.STANDARD;
-        TLSIdentifier tlsIdentifier = TLSIdentifier.CHROME_103;
+        TLSIdentifier tlsIdentifier = TLSIdentifier.CHROME_146;
         CustomTLSClient customTLSClient = null;
         int timeoutSeconds = 30;
         int timeoutMilliseconds = 0;
@@ -245,6 +245,9 @@ public final class TLSClient {
             return this;
         }
 
+        /**
+         * This is needed for Chrome 107+.
+         */
         public Builder withRandomTlsExtensionOrder(boolean v) {
             this.withRandomTlsExtensionOrder = v;
             return this;

@@ -5,7 +5,6 @@ import com.sun.jna.Pointer;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -37,8 +36,6 @@ public final class TLSClientInterceptor implements Interceptor {
     @Override
     public Response intercept(Chain chain) throws IOException {
         Request request = chain.request();
-        
-        
 
         TLSRequestPayload payload = buildPayload(request);
         String payloadBytes = JsonMapper.toRequestJson(payload);
@@ -51,7 +48,7 @@ public final class TLSClientInterceptor implements Interceptor {
         TLSResponsePayload tlsResp = JsonMapper.fromResponseJson(rawJson);
 
         try {
-             TLSClientLib.INSTANCE.freeMemory(tlsResp.getId());
+            TLSClientLib.INSTANCE.freeMemory(tlsResp.getId());
         } catch (Exception ignored) {}
 
         if (tlsResp.getStatus() == 0)
