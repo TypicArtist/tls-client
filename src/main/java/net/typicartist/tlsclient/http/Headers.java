@@ -1,4 +1,4 @@
-package net.typicartist.tlsclient;
+package net.typicartist.tlsclient.http;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;

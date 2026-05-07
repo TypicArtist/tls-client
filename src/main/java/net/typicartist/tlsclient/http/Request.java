@@ -1,8 +1,10 @@
-package net.typicartist.tlsclient;
+package net.typicartist.tlsclient.http;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+
+import net.typicartist.tlsclient.http.body.RequestBody;
 
 /**
  * An HTTP request.
@@ -26,31 +28,31 @@ public final class Request {
         this.tag = builder.tag;
     }
 
-    public String getUrl() {
+    public String url() {
         return url;
     }
 
-    public String getMethod() {
+    public String method() {
         return method;
     }
 
-    public Headers getHeaders() {
+    public Headers headers() {
         return headers;
     }
 
-    public List<String> getHeaderOrder() {
+    public List<String> headerOrder() {
         return headerOrder;
     }
 
-    public RequestBody getBody() {
+    public RequestBody body() {
         return body;
     }
 
-    public List<Cookie> getCookies() {
+    public List<Cookie> cookies() {
         return cookies;
     }
 
-    public Object getTag() {
+    public Object tag() {
         return tag;
     }
 

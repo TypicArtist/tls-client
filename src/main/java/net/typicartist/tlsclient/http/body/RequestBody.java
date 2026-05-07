@@ -1,45 +1,61 @@
-package net.typicartist.tlsclient;
+package net.typicartist.tlsclient.http.body;
 
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 
+import net.typicartist.tlsclient.http.MediaType;
+
 /**
- * The body of an HTTP response.
+ * The body of an HTTP request.
  */
-public final class ResponseBody {
+public class RequestBody {
     private final MediaType contentType;
     private final String stringContent;
     private final byte[] byteContent;
     private final boolean isByte;
 
-    private ResponseBody(MediaType contentType, String content) {
+    protected RequestBody(MediaType contentType, String content) {
         this.contentType = contentType;
         this.stringContent = content;
         this.byteContent = null;
         this.isByte = false;
     }
 
-    private ResponseBody(MediaType contentType, byte[] content) {
+    protected RequestBody(MediaType contentType, byte[] content) {
         this.contentType = contentType;
         this.stringContent = null;
         this.byteContent = content;
         this.isByte = true;
-    } 
-
-    public static ResponseBody create(MediaType contentType, String content) {
-        if (content == null) content = "";
-        return new ResponseBody(contentType, content);
     }
 
-    public static ResponseBody create(MediaType contentType, byte[] content) {
-        if (content == null) content = new byte[0];
-        return new ResponseBody(contentType, content);
+    /**
+     * Creates a RequestBody from a String.
+     */
+    public static RequestBody create(String content, MediaType contentType) {
+        if (content == null)
+            throw new IllegalArgumentException("content == null");
+        return new RequestBody(contentType, content);
     }
 
-    public MediaType getContentType() {
+    /**
+     * Creates a RequestBody from a byte array.
+     */
+    public static RequestBody create(byte[] content, MediaType contentType) {
+        if (content == null)
+            throw new IllegalArgumentException("content == null");
+        return new RequestBody(contentType, content);
+    }
+
+    /**
+     * Returns the Content-Type of this body, or null if none.
+     */
+    public MediaType contentType() {
         return contentType;
     }
 
+    /**
+     * Returns treu if this body holds binary content.
+     */
     public boolean isByte() {
         return isByte;
     }
@@ -49,7 +65,7 @@ public final class ResponseBody {
      * If the body is binary, converts using the charset in contentType,
      * falling back to UTF-8.
      */
-    public String toString() {
+    public String string() {
         if (!isByte) return stringContent;
 
         Charset charset = StandardCharsets.UTF_8;
@@ -64,7 +80,7 @@ public final class ResponseBody {
      * If the body is a String, encodes using the charset in contentType,
      * falling back to UTF-8.
      */
-    public byte[] toBytes() {
+    public byte[] bytes() {
         if (isByte) return byteContent;
 
         Charset charset = StandardCharsets.UTF_8;
@@ -79,6 +95,6 @@ public final class ResponseBody {
      */
     public long contentLength() {
         if (isByte) return byteContent.length;
-        return toBytes().length;
+        return bytes().length;
     }
 }

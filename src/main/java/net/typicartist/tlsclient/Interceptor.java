@@ -2,6 +2,9 @@ package net.typicartist.tlsclient;
 
 import java.io.IOException;
 
+import net.typicartist.tlsclient.http.Request;
+import net.typicartist.tlsclient.http.Response;
+
 /**
  * Observes, modifies, and potentially short-circuits requests going out and responses coming in.
  */

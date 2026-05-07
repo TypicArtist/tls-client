@@ -4,8 +4,8 @@ import java.io.IOException;
 import java.util.List;
 
 import net.typicartist.tlsclient.Interceptor;
-import net.typicartist.tlsclient.Request;
-import net.typicartist.tlsclient.Response;
+import net.typicartist.tlsclient.http.Request;
+import net.typicartist.tlsclient.http.Response;
 
 /**
  * A concrete interceptor chain that carries the entire interceptor list. 

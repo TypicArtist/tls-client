@@ -8,6 +8,8 @@ import com.sun.jna.Pointer;
  * JNA bindings for the tls-client native library.
  */
 public interface TLSClientLib extends Library {
+    String VERSION = "1.14.0";
+
     TLSClientLib INSTANCE = (TLSClientLib) Native.loadLibrary(
         NativeLoader.getLibraryName(),  
         TLSClientLib.class
@@ -20,7 +22,7 @@ public interface TLSClientLib extends Library {
      * @param sessionId session ID (must match the one in the payload)
      * @return pointer to the JSON response string
      */
-    Pointer request(byte[] requestPayload, String sessionId);
+    Pointer request(String requestPayload, String sessionId);
 
     /**
      * Frees the memory allocated for a response.

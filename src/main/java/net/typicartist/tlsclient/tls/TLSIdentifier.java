@@ -1,4 +1,4 @@
-package net.typicartist.tlsclient;
+package net.typicartist.tlsclient.tls;
 
 /**
  * Predefined TLS client identifiers for browser fingerprint spoofing.
@@ -30,7 +30,7 @@ public enum TLSIdentifier {
         this.value = value;
     }
 
-    public String getValue() {
+    public String value() {
         return value;
     }
 

@@ -1,4 +1,4 @@
-package net.typicartist.tlsclient;
+package net.typicartist.tlsclient.tls;
 
 import java.util.List;
 
@@ -13,7 +13,7 @@ public final class CustomTLSClient {
     private final List<String> supportedSignatureAlgorithms;
     private final List<String> supportedVersions;
     private final List<String> keyShareCurves;
-    private final List<String> certCompressinAlgos;
+    private final List<String> certCompressionAlgos;
     private final List<String> pseudoHeaderOrder;
     private final int connectionFlow;
     private final List<String> priorityFrames;
@@ -25,7 +25,7 @@ public final class CustomTLSClient {
         this.supportedSignatureAlgorithms = builder.supportedSignatureAlgorithms;
         this.supportedVersions = builder.supportedVersions;
         this.keyShareCurves = builder.keyShareCurves;
-        this.certCompressinAlgos = builder.certCompressinAlgos;
+        this.certCompressionAlgos = builder.certCompressionAlgos;
         this.pseudoHeaderOrder = builder.pseudoHeaderOrder;
         this.connectionFlow = builder.connectionFlow;
         this.priorityFrames = builder.priorityFrames;
@@ -55,8 +55,8 @@ public final class CustomTLSClient {
         return keyShareCurves;
     }
 
-    public List<String> certCompressinAlgos() {
-        return certCompressinAlgos;
+    public List<String> certCompressionAlgos() {
+        return certCompressionAlgos;
     }
 
     public List<String> pseudoHeaderOrder() {
@@ -111,7 +111,7 @@ public final class CustomTLSClient {
         List<String> supportedSignatureAlgorithms;
         List<String> supportedVersions;
         List<String> keyShareCurves;
-        List<String> certCompressinAlgos;
+        List<String> certCompressionAlgos;
         List<String> pseudoHeaderOrder;
         int connectionFlow;
         List<String> priorityFrames;
@@ -146,8 +146,8 @@ public final class CustomTLSClient {
             return this;
         }
 
-        public Builder certCompressinAlgos(List<String> algos) {
-            this.certCompressinAlgos = algos;
+        public Builder certCompressionAlgos(List<String> algos) {
+            this.certCompressionAlgos = algos;
             return this;
         }
 

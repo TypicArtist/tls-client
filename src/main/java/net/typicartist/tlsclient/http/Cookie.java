@@ -1,4 +1,4 @@
-package net.typicartist.tlsclient;
+package net.typicartist.tlsclient.http;
 
 /**
  * An HTTP cookie.
@@ -165,6 +165,11 @@ public final class Cookie {
 
         public Builder httpOnly(boolean httpOnly) {
             this.httpOnly = httpOnly;
+            return this;
+        }
+
+        public Builder sameSite(int sameSite) {
+            this.sameSite = sameSite;
             return this;
         }
 

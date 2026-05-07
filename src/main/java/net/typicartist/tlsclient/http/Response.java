@@ -1,6 +1,8 @@
-package net.typicartist.tlsclient;
+package net.typicartist.tlsclient.http;
 
 import java.util.Map;
+
+import net.typicartist.tlsclient.http.body.ResponseBody;
 
 /**
  * An HTTP response.
@@ -68,7 +70,7 @@ public class Response {
 
     @Override
     public String toString() {
-        return "Response{code=" + code + ", url=" + (request != null ? request.getUrl() : "null") + "}";
+        return "Response{code=" + code + ", url=" + (request != null ? request.url() : "null") + "}";
     }
 
     public static final class Builder {
@@ -81,12 +83,12 @@ public class Response {
         String usedProtocol;
         Map<String, String> cookies;
 
-        public Builder setRequest(Request request) {
+        public Builder request(Request request) {
             this.request = request;
             return this;
         }
 
-        public Builder setCode(int code) {
+        public Builder code(int code) {
             this.code = code;
             return this;
         }

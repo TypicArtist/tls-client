@@ -1,4 +1,4 @@
-package net.typicartist.tlsclient;
+package net.typicartist.tlsclient.http;
 
 import java.io.IOException;
 

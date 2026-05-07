@@ -1,5 +1,6 @@
 package net.typicartist.tlsclient;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -9,8 +10,17 @@ import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import com.sun.jna.Pointer;
+
+import net.typicartist.tlsclient.http.Call;
+import net.typicartist.tlsclient.http.Cookie;
+import net.typicartist.tlsclient.http.Request;
 import net.typicartist.tlsclient.internal.NativeLoader;
 import net.typicartist.tlsclient.internal.RealCall;
+import net.typicartist.tlsclient.internal.TLSClientLib;
+import net.typicartist.tlsclient.internal.json.JsonMapper;
+import net.typicartist.tlsclient.tls.CustomTLSClient;
+import net.typicartist.tlsclient.tls.TLSIdentifier;
 
 /**
  * The main TLS-aware HTTP client.
@@ -89,7 +99,25 @@ public final class TLSClient {
         return new RealCall(this, request, sessionId);
     }
 
+    public List<Cookie> getCookiesFromSession(String sessionId, String url) throws IOException {
+        byte[] payload = JsonMapper.toGetCookiesBytes(sessionId, url);
+        Pointer ptr = TLSClientLib.INSTANCE.getCookiesFromSession(payload);
+        if (ptr == null)
+            throw new IOException("tls-client returned null pointer");
+        String json = ptr.getString(0);
+        return JsonMapper.fromCookiesJson(json);
+    }
+
+    public boolean destroySession(String sessionId) throws IOException {
+        byte[] payload = JsonMapper.toDestroySessionBytes(sessionId);
+        Pointer ptr = TLSClientLib.INSTANCE.destroySession(payload);
+        if (ptr == null)
+            throw new IOException("tls-client returned null pointer");
+        return true;
+    }
+
     // -- Getters ----------------------------------------------------
+
     public TLSIdentifier tlsIdentifier() {
         return tlsIdentifier;
     }
@@ -161,6 +189,7 @@ public final class TLSClient {
     // -- Builder ----------------------------------------------------
 
     public static final class Builder {
+        NativeLoader.BuildType buildType = NativeLoader.BuildType.STANDARD;
         TLSIdentifier tlsIdentifier = TLSIdentifier.CHROME_103;
         CustomTLSClient customTLSClient = null;
         int timeoutSeconds = 30;
@@ -190,74 +219,86 @@ public final class TLSClient {
             return this;
         }
 
+        public Builder buildType(NativeLoader.BuildType type) {
+            NativeLoader.setBuildType(type);
+            this.buildType = type;
+            return this;
+        }
+
         public Builder timeoutSeconds(int v) {
             this.timeoutSeconds = v;
             return this;
         }
 
-        public Builder timeoutMilliseconds() {
-            this.timeoutMilliseconds;
+        public Builder timeoutMilliseconds(int v) {
+            this.timeoutMilliseconds = v;
             return this;
         }
 
-        public Builder followRedirects() {
-            this.followRedirects;
+        public Builder followRedirects(boolean v) {
+            this.followRedirects = v;
             return this;
         }
 
-        public Builder insecureSkipVerify() {
-            this.insecureSkipVerify;
+        public Builder insecureSkipVerify(boolean v) {
+            this.insecureSkipVerify = v;
             return this;
         }
 
-        public Builder withRandomTlsExtensionOrder() {
-            this.withRandomTlsExtensionOrder;
+        public Builder withRandomTlsExtensionOrder(boolean v) {
+            this.withRandomTlsExtensionOrder = v;
             return this;
         }
 
-        public Builder forceHttp1() {
-            this.forceHttp1;
+        public Builder forceHttp1(boolean v) {
+            this.forceHttp1 = v;
             return this;
         }
 
-        public Builder withoutCookieJar() {
-            this.withoutCookieJar;
+        public Builder withoutCookieJar(boolean v) {
+            this.withoutCookieJar = v;
             return this;
         }
 
-        public Builder withDebug() {
-            this.withDebug;
+        public Builder withDebug(boolean v) {
+            this.withDebug = v;
             return this;
         }
 
-        public Builder catchPanics() {
-            this.catchPanics;
+        public Builder catchPanics(boolean v) {
+            this.catchPanics = v;
             return this;
         }
 
-        public Builder proxyUrl() {
-            this.proxyUrl;
+        public Builder proxyUrl(String proxyUrl) {
+            this.proxyUrl = proxyUrl;
             return this;
         }
 
-        public Builder isRotationProxy() {
-            this.isRotationProxy;
+        public Builder rotatingProxy(boolean v) {
+            this.isRotatingProxy = v;
             return this;
         }
 
-        public Builder certificatePinningHosts() {
-            this.certificatePinningHosts;
+        public Builder certificatePinning(Map<String, String> pins) {
+            this.certificatePinningHosts = pins;
             return this;
         }
 
-        public Builder interceptors() {
-            this.nterceptors;
+        public Builder addInterceptor(Interceptor i) {
+            this.interceptors.add(i);
             return this;
         }
 
-        public Builder dispatcher() {
-            this.dispatcher;
+        public Builder dispatcher(ExecutorService exec) {
+            this.dispatcher = exec;
             return this;
+        }
+
+        public TLSClient build() {
+            if (tlsIdentifier == null && customTLSClient == null)
+                throw new IllegalStateException("Either tlsIdentifier or customTLSClient is require");
+            return new TLSClient(this);
         }
     }
 }

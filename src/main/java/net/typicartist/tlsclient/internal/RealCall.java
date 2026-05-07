@@ -5,12 +5,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import net.typicartist.tlsclient.Call;
-import net.typicartist.tlsclient.Callback;
 import net.typicartist.tlsclient.Interceptor;
-import net.typicartist.tlsclient.Request;
-import net.typicartist.tlsclient.Response;
 import net.typicartist.tlsclient.TLSClient;
+import net.typicartist.tlsclient.http.Call;
+import net.typicartist.tlsclient.http.Callback;
+import net.typicartist.tlsclient.http.Request;
+import net.typicartist.tlsclient.http.Response;
 
 /**
  * Concrete implementation of Call.

@@ -3,7 +3,7 @@ package net.typicartist.tlsclient.internal.payload;
 import java.util.List;
 import java.util.Map;
 
-import net.typicartist.tlsclient.CustomTLSClient;
+import net.typicartist.tlsclient.tls.CustomTLSClient;
 
 public final class TLSRequestPayload {
     private final String requestId;
